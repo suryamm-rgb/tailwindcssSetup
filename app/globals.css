@@ -1,0 +1,9 @@
+/* @import "tailwindcss";
+@import "../styles/typography.css"; */
+
+@import "tailwindcss";
+
+@plugin "@tailwindcss/typography";
+
+/* Custom styles */
+@import "../app/components/styles/index.css";

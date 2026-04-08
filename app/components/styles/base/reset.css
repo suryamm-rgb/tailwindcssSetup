@@ -1,0 +1,215 @@
+@layer base {
+  /*
+   * ============================================
+   * MODERN CSS RESET FOR NEXT.JS + TAILWIND CSS 4
+   * ============================================
+   * Minimal reset optimized for modern browsers and Tailwind.
+   * Tailwind handles most styling, so this reset is intentionally lightweight.
+   */
+
+  /* ============================================
+   * BOX SIZING & MODERN DEFAULTS
+   * ============================================ */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* ============================================
+   * HTML & BODY
+   * ============================================ */
+  html {
+    /* Prevent font size inflation on mobile */
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+
+    /* Modern typography features */
+    hanging-punctuation: first last;
+
+    /* Prevent layout shift from scrollbar */
+    overflow-y: scroll;
+  }
+
+  body {
+    /* Font rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+
+    /* Line height - let Tailwind handle this with leading-* utilities */
+    line-height: 1.5;
+  }
+
+  /* ============================================
+   * TYPOGRAPHY
+   * ============================================ */
+
+  /* Optimal text wrapping for paragraphs */
+  p,
+  li,
+  figcaption {
+    text-wrap: pretty;
+    /* max-width removed – use Tailwind max-w-* or typography plugin instead */
+  }
+
+  /* ============================================
+   * MEDIA ELEMENTS
+   * ============================================ */
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Prevent images from being dragged */
+  img {
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  /* ============================================
+   * FORM ELEMENTS
+   * ============================================ */
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Ensure textareas have a minimum height */
+  textarea:not([rows]) {
+    min-height: 10em;
+  }
+
+  /* Remove spinner from number inputs */
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  /* Remove default search input styling */
+  input[type='search']::-webkit-search-decoration,
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-results-button,
+  input[type='search']::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+  }
+
+  /* Button reset - Tailwind handles visual styling */
+  button {
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  /* ============================================
+   * ACCESSIBILITY
+   * ============================================ */
+
+  /* Keep default list markers; use Tailwind list-* utilities when needed */
+  /* ul,
+  ol {
+    list-style: none;
+  } */
+
+  /* Focus visible for keyboard navigation - base style, can be overridden in globals.css */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  /* Remove focus outline when using mouse */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Smooth scroll anchor targeting */
+  :target {
+    scroll-margin-block: 5ex;
+  }
+
+  /* ============================================
+   * ANIMATIONS & MOTION
+   * ============================================ */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* ============================================
+   * UTILITY RESETS
+   * ============================================ */
+
+  /* Remove default table spacing */
+  table {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  /* Remove default fieldset styles */
+  fieldset {
+    border: none;
+  }
+
+  /* Better link behavior */
+  a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  /* ============================================
+   * NEXT.JS SPECIFIC
+   * ============================================ */
+
+  /* Optimize next/image rendering */
+  img[loading='lazy'] {
+    content-visibility: auto;
+  }
+
+  /* ============================================
+   * MODERN CSS FEATURES
+   * ============================================ */
+
+  /* Enable smooth scrolling on iOS (apply carefully – global is optional) */
+  @supports (-webkit-overflow-scrolling: touch) {
+    * {
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+
+  /* Container query support hint */
+  @supports (container-type: inline-size) {
+    :root {
+      --supports-container-queries: true;
+    }
+  }
+}

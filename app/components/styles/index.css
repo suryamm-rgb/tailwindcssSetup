@@ -1,0 +1,149 @@
+/*
+ * ============================================
+ * MAIN STYLESHEET ENTRY POINT
+ * ============================================
+ * Import this file in your globals.css or layout.
+ *
+ * Structure:
+ * 1. Tailwind CSS v4
+ * 2. Design Tokens
+ * 3. CSS Reset & Base
+ * 4. Typography
+ * 5. Components
+ * 6. Utilities
+ *
+ * Usage in globals.css:
+ * @import "tailwindcss";
+ * @import "./styles/index.css";
+ */
+
+/* ========================================
+ * BASE LAYER
+ * Design tokens, reset, and typography
+ * ======================================== */
+
+@import './base/tokens.css';
+@import './base/reset.css';
+@import './base/typography.css';
+
+/* ========================================
+ * COMPONENTS LAYER
+ * Reusable UI components
+ * ======================================== */
+
+@import './components/buttons.css';
+@import './components/cards.css';
+@import './components/forms.css';
+@import './components/badges.css';
+
+/* ========================================
+ * UTILITIES LAYER
+ * Animation and layout utilities
+ * ======================================== */
+
+@import './utilities/animations.css';
+@import './utilities/layout.css';
+
+/* ========================================
+ * CUSTOM THEME OVERRIDES
+ * Dark mode and theme variations
+ * ======================================== */
+
+/* Dark Mode Variables */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--color-neutral-950);
+    --color-fg: var(--color-neutral-50);
+    --color-muted: var(--color-neutral-400);
+    --color-border: var(--color-neutral-800);
+  }
+}
+
+/* Manual Dark Mode Toggle */
+[data-theme='dark'] {
+  --color-bg: var(--color-neutral-950);
+  --color-fg: var(--color-neutral-50);
+  --color-muted: var(--color-neutral-400);
+  --color-border: var(--color-neutral-800);
+
+  /* Invert component backgrounds for dark mode */
+  & .card {
+    background-color: var(--color-neutral-900);
+    border-color: var(--color-neutral-800);
+  }
+
+  & .card-footer {
+    background-color: var(--color-neutral-950);
+  }
+
+  & .form-input {
+    background-color: var(--color-neutral-900);
+    border-color: var(--color-neutral-700);
+    color: var(--color-neutral-100);
+
+    &::placeholder {
+      color: var(--color-neutral-500);
+    }
+  }
+
+  & .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--color-neutral-800) 0%,
+      var(--color-neutral-700) 50%,
+      var(--color-neutral-800) 100%
+    );
+  }
+}
+
+/* ========================================
+ * GLOBAL STYLES
+ * ======================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg, white);
+  color: var(--color-fg, var(--color-neutral-900));
+}
+
+/* Focus visible styles for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+/* Skip to content link for accessibility */
+.skip-to-content {
+  position: absolute;
+  top: -100%;
+  left: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-primary-500);
+  color: white;
+  border-radius: var(--radius-md);
+  z-index: var(--z-toast);
+  transition: top var(--duration-200) var(--ease-out);
+
+  &:focus {
+    top: var(--space-4);
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
